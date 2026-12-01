@@ -1,4 +1,5 @@
-# Review with the pi agent via the Kilo gateway (needs KILO_API_KEY in the env; on RWX it comes from vaults.roborev.secrets.KILO_API_KEY, see .rwx/roborev.yml).
+# Review with the pi agent via the Vercel AI Gateway (AI_GATEWAY_API_KEY comes from the
+# RWX `code-review` vault). The model line is only a default; .rwx/roborev.yml
+# sets it per attempt from the vault var GATEWAY_MODELS.
 agent = "pi"
-# Default only; .rwx/roborev.yml overrides it from the roborev vault var KILO_MODEL.
-model = "kilo/deepseek/deepseek-v4-flash"
+model = "vercel/deepseek/deepseek-v4.1-flash-1017"
