@@ -228,8 +228,8 @@ Common commands (details in the `rwx` skill):
 The `.rwx/` pipelines are manual only and are not merge gates, except
 `.rwx/pullfrog.yml` (status `RWX: pullfrog-approval`).
 
-Before pushing, run Roborev (dispatch-only; needs `KILO_API_KEY` in the RWX
-`roborev` vault) and fix its findings:
+Before pushing, run Roborev (dispatch-only; needs `AI_GATEWAY_API_KEY` in the RWX
+`code-review` vault) and fix its findings:
 
 ```bash
 rwx run .rwx/roborev.yml --wait
