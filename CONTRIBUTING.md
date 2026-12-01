@@ -102,6 +102,18 @@ We have a comprehensive test suite that verifies documentation, component resolu
 uv run pytest
 ```
 
+### Benchmarks
+
+Performance benchmarks live in `tests/benchmarks/` and use [pytest-codspeed](https://codspeed.io/docs/benchmarks/python). They cover the `buridan` CLI (theme generation, dependency resolution, `globals.css` and `rxconfig.py` patching) and the docs engine (`native/engine/parser.py`). The `CodSpeed` workflow runs them on every pull request and reports performance changes against `main`.
+
+```bash
+# Run the benchmarks once, as plain tests (also part of `uv run pytest`)
+uv run pytest tests/benchmarks
+
+# Measure them with CodSpeed locally (needs the codspeed CLI)
+codspeed run -m simulation -- uv run pytest tests/benchmarks --codspeed
+```
+
 ## Style Guidelines
 
 We use `ruff` for linting and formatting. Ensure your code complies with our configuration defined in `.trunk/configs/ruff.toml`.

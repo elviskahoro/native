@@ -1,6 +1,7 @@
 # buridan/native
 
 [![PyPI](https://img.shields.io/pypi/v/gtm-ui-native)](https://pypi.org/project/gtm-ui-native/)
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/elviskahoro/native?utm_source=badge)
 
 Native HTML UI components you can copy, paste, and ship in minutes. Built for Reflex. Production-ready shadcn/ui-inspired blocks and components designed to extend and override naturally. Open source, with no lock-in.
 
