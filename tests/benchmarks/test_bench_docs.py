@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -16,6 +17,9 @@ from native.engine.parser import (
     parse_and_render,
     render_markdown_chunk,
 )
+
+if TYPE_CHECKING:
+    from pytest_codspeed import BenchmarkFixture
 
 DOCS_DIR = Path(__file__).parent.parent.parent / "docs"
 
@@ -33,14 +37,14 @@ DOCS = {
 
 
 @pytest.mark.parametrize("rel", DOCS.values(), ids=DOCS.keys())
-def test_parse_and_render(benchmark, rel: str) -> None:
+def test_parse_and_render(benchmark: BenchmarkFixture, rel: str) -> None:
     body = _read_doc(rel)
     pieces = benchmark(parse_and_render, body)
     assert pieces
 
 
 @pytest.mark.parametrize("rel", DOCS.values(), ids=DOCS.keys())
-def test_extract_toc_data(benchmark, rel: str) -> None:
+def test_extract_toc_data(benchmark: BenchmarkFixture, rel: str) -> None:
     body = _read_doc(rel)
     toc = benchmark(extract_toc_data, body)
     assert toc
@@ -53,5 +57,5 @@ _TABLE_MARKDOWN = "## Props\n\n" + "\n\n".join(
 )
 
 
-def test_render_markdown_chunk_tables(benchmark) -> None:
+def test_render_markdown_chunk_tables(benchmark: BenchmarkFixture) -> None:
     benchmark(render_markdown_chunk, _TABLE_MARKDOWN)

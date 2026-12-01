@@ -25,6 +25,8 @@ from native.registry.components import COMPONENT_REGISTRY
 if TYPE_CHECKING:
     from pathlib import Path
 
+    from pytest_codspeed import BenchmarkFixture
+
 
 def _encode_v2(
     *,
@@ -58,7 +60,7 @@ PRESETS = {
 
 
 @pytest.mark.parametrize("preset", PRESETS.values(), ids=PRESETS.keys())
-def test_generate_theme_css(benchmark, preset: str) -> None:
+def test_generate_theme_css(benchmark: BenchmarkFixture, preset: str) -> None:
     css = benchmark(generate_theme_css, preset)
     assert css.startswith(":root {")
 
@@ -75,7 +77,10 @@ DEPENDENCY_CASES = {
     DEPENDENCY_CASES.values(),
     ids=DEPENDENCY_CASES.keys(),
 )
-def test_resolve_dependencies(benchmark, components: list[str]) -> None:
+def test_resolve_dependencies(
+    benchmark: BenchmarkFixture,
+    components: list[str],
+) -> None:
     files, installed = benchmark(resolve_dependencies, components, COMPONENT_REGISTRY)
     assert files
     assert installed
@@ -101,7 +106,7 @@ GLOBALS_CSS = {
 
 
 @pytest.mark.parametrize("current", GLOBALS_CSS.values(), ids=GLOBALS_CSS.keys())
-def test_splice_theme_block(benchmark, current: str) -> None:
+def test_splice_theme_block(benchmark: BenchmarkFixture, current: str) -> None:
     out = benchmark(splice_theme_block, current, _THEME_CSS)
     assert out.count(THEME_START_SENTINEL) == 1
 
@@ -125,7 +130,11 @@ RXCONFIGS = {
 
 
 @pytest.mark.parametrize("content", RXCONFIGS.values(), ids=RXCONFIGS.keys())
-def test_patch_rxconfig(benchmark, tmp_path: Path, content: str) -> None:
+def test_patch_rxconfig(
+    benchmark: BenchmarkFixture,
+    tmp_path: Path,
+    content: str,
+) -> None:
     config_path = tmp_path / "rxconfig.py"
 
     def setup() -> tuple[tuple[Path], dict[str, object]]:
