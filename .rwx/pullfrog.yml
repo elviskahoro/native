@@ -1,5 +1,5 @@
 # Pullfrog review gate on RWX (no GitHub Actions, no hosted Pullfrog app).
-# The review logic lives in the elviskahoro/pullfrog package (oss-hq rwx-packages/pullfrog).
+# The review logic lives in the elviskahoro/pullfrog 2.1.6package (oss-hq rwx-packages/pullfrog).
 # On every same-repo PR to main, Pullfrog reviews the PR and returns a
 # structured verdict ({approve, summary}). The run fails unless approve is true,
 # and its status is "RWX: pullfrog-approval". Pullfrog posts nothing on the PR:
@@ -41,7 +41,7 @@ base:
 
 tasks:
   - key: code
-    call: git/clone 2.4.1
+    call: git/clone 2.4.2
     cache: false
     with:
       repository: https://github.com/elviskahoro/native.git
@@ -51,7 +51,7 @@ tasks:
 
   - key: pullfrog
     use: code
-    call: elviskahoro/pullfrog 2.0.1
+    call: elviskahoro/pullfrog 2.1.6
     with:
       repository: elviskahoro/native
       pr: ${{ init.pr }}
