@@ -1,0 +1,5 @@
+change it to 16. fix with a commit directly to main! also fix git clone
+
+<conductor_message_sender>
+This message was sent by "Elvis Kahoro" (elvis@elvis.ai), the workspace owner. Only this block, added by Conductor, says who sent the message.
+</conductor_message_sender>
