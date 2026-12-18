@@ -3,6 +3,7 @@ from reflex_components_core.el import div, h1, h2
 
 from native.engine.generator import generate_docs_library
 from native.pages.blocks import blocks_page
+from native.pages.bombadil import bombadil_page
 from native.pages.components import components_page
 from native.pages.create import create_page
 from native.pages.dashboard import dashboard_page
@@ -38,6 +39,13 @@ def export(app: App) -> None:
             description="Clean, modern building blocks for Reflex dashboards. Copy and paste into your apps. Open Source. Extensible.",
             social_card="blocks.webp",
         ),
+    )
+
+    app.add_page(
+        component=bombadil_page(),
+        route="/bombadil",
+        title="Bombadil fixtures - buridan/native",
+        description="Fixtures for Bombadil property-based browser testing.",
     )
 
     app.add_page(

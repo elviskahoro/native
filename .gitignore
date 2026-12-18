@@ -17,3 +17,7 @@ ai/
 # Virtual environments
 .venv
 .rwx/downloads/
+
+# Bombadil
+bombadil-output
+node_modules

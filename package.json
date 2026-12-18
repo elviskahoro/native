@@ -1,0 +1,13 @@
+{
+  "name": "native-bombadil",
+  "private": true,
+  "type": "module",
+  "description": "Only exists to resolve @antithesishq/bombadil for bombadil/*.ts. Not part of the Python app.",
+  "devDependencies": {
+    "@antithesishq/bombadil": "^0.8.0"
+  },
+  "scripts": {
+    "bombadil": "bombadil/run.sh healthy",
+    "bombadil:bug": "bombadil/run.sh"
+  }
+}
