@@ -51,7 +51,7 @@ tasks:
 
   - key: pullfrog
     use: code
-    call: elviskahoro/pullfrog 2.0.1
+    call: elviskahoro/pullfrog 2.1.6
     with:
       repository: elviskahoro/native
       pr: ${{ init.pr }}
